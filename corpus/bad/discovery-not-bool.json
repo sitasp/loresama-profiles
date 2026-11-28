@@ -1,0 +1,6 @@
+{
+  "name": "discovery-not-bool",
+  "version": "1.0.0",
+  "inherits": "base",
+  "discovery_first": "yes"
+}

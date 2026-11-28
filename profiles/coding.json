@@ -1,0 +1,35 @@
+{
+  "name": "coding",
+  "version": "1.0.0",
+  "inherits": "base",
+  "description": "Minimal coding profile. Owned context and retention, shared failure map, inherited decay and promotion.",
+  "context_weights": {
+    "repo": 1.0,
+    "language": 0.9,
+    "framework": 0.8,
+    "test": 0.85
+  },
+  "retention": { "raw_logs_days": 90 },
+  "ownership": {
+    "owned": [
+      "description",
+      "context_weights.repo",
+      "context_weights.language",
+      "context_weights.framework",
+      "context_weights.test",
+      "retention.raw_logs_days"
+    ],
+    "shared": ["failure_kinds", "trust_levels", "tiers", "redaction", "version_keys"],
+    "inherited": [
+      "decay",
+      "promotion",
+      "demotion",
+      "proof_rules",
+      "quarantine",
+      "retention.by_domain",
+      "trust_weights",
+      "default_context_weight",
+      "mismatch_context_weight"
+    ]
+  }
+}
