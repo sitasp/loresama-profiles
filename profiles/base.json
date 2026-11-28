@@ -1,0 +1,84 @@
+{
+  "name": "base",
+  "version": "1.0.0",
+  "description": "Domain-agnostic defaults. Profiles inherit this and stay data.",
+  "trust_levels": ["secondhand", "observed", "experienced"],
+  "tiers": ["candidate", "corroborated", "verified"],
+  "trust_weights": {
+    "secondhand": 0.2,
+    "observed": 0.5,
+    "experienced": 1.0
+  },
+  "proof_rules": {
+    "experienced_requires_evidence": true
+  },
+  "failure_kinds": {
+    "blocked": "blocked",
+    "env_mismatch": "env_mismatch",
+    "wrong_assumption": "wrong_assumption",
+    "transient": "transient",
+    "unknown": "unknown",
+    "permission_denied": "blocked",
+    "timeout": "transient",
+    "version_skew": "env_mismatch"
+  },
+  "decay": { "half_life_days": 180 },
+  "context_weights": {
+    "ctf": 1.0,
+    "lab": 1.0,
+    "research": 1.0,
+    "bounty": 1.0,
+    "pentest": 1.0
+  },
+  "default_context_weight": 1.0,
+  "mismatch_context_weight": 0.45,
+  "version_keys": ["purl", "cpe", "generic"],
+  "redaction": {
+    "patterns": [
+      "(?i)\\b(api[_-]?key|secret|password|passwd|token)\\b\\s*[:=]\\s*[\"']?[^\\s\"']+",
+      "\\bAKIA[0-9A-Z]{16}\\b",
+      "\\bghp_[A-Za-z0-9]{20,}\\b",
+      "\\bgithub_pat_[A-Za-z0-9_]{20,}\\b",
+      "\\bxox[baprs]-[A-Za-z0-9-]{10,}\\b",
+      "(?s)-----BEGIN [A-Z ]*PRIVATE KEY-----.*?-----END [A-Z ]*PRIVATE KEY-----",
+      "(?i)\\bbearer\\s+[A-Za-z0-9\\-\\._~\\+/]{10,}=*",
+      "\\beyJ[A-Za-z0-9_-]{10,}\\.[A-Za-z0-9_-]{10,}\\.[A-Za-z0-9_-]{5,}\\b"
+    ]
+  },
+  "promotion": {
+    "candidate_to_corroborated": {
+      "min_successes": 2,
+      "min_distinct_agents": 1,
+      "min_model_families": 1
+    },
+    "corroborated_to_verified": {
+      "min_successes": 3,
+      "min_distinct_agents": 2,
+      "min_model_families": 2
+    }
+  },
+  "demotion": {
+    "corroborated_to_candidate": { "min_failures": 2 },
+    "verified_to_corroborated": { "min_failures": 1 },
+    "any_to_quarantine": { "min_failures": 3 }
+  },
+  "quarantine": { "on_known_bad_version": false },
+  "retention": {
+    "raw_logs_days": 90,
+    "by_domain": { "cybersecurity": 30, "coding": 90 }
+  },
+  "ownership": {
+    "owned": [
+      "trust_levels",
+      "tiers",
+      "failure_kinds",
+      "decay",
+      "redaction",
+      "promotion",
+      "demotion",
+      "retention"
+    ],
+    "shared": [],
+    "inherited": []
+  }
+}

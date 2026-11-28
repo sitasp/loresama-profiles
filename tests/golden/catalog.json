@@ -1,0 +1,25 @@
+{
+  "base": {
+    "trust_levels": ["secondhand", "observed", "experienced"],
+    "tiers": ["candidate", "corroborated", "verified"],
+    "raw_logs_days": 90,
+    "cybersecurity_days": 30,
+    "coding_days": 90
+  },
+  "coding": {
+    "inherits": "base",
+    "raw_logs_days": 90
+  },
+  "cybersecurity": {
+    "inherits": "base",
+    "discovery_first": true,
+    "detailed_logging": true,
+    "raw_logs_days": 30,
+    "success_check_kinds": [
+      "recon",
+      "enumeration",
+      "exploitation_validation"
+    ],
+    "context_tags": ["ctf", "lab", "research", "bounty", "pentest"]
+  }
+}

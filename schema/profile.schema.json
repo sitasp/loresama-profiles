@@ -1,0 +1,74 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://loresama.dev/schema/profile.json",
+  "title": "LoreSama profile",
+  "type": "object",
+  "required": [
+    "name",
+    "version",
+    "trust_levels",
+    "tiers",
+    "trust_weights",
+    "proof_rules",
+    "failure_kinds",
+    "decay",
+    "context_weights",
+    "version_keys",
+    "redaction",
+    "promotion",
+    "demotion",
+    "retention"
+  ],
+  "properties": {
+    "name": { "type": "string", "minLength": 1 },
+    "version": { "type": "string", "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$" },
+    "inherits": { "type": "string" },
+    "description": { "type": "string" },
+    "trust_levels": {
+      "type": "array",
+      "prefixItems": [
+        { "const": "secondhand" },
+        { "const": "observed" },
+        { "const": "experienced" }
+      ],
+      "minItems": 3,
+      "maxItems": 3
+    },
+    "tiers": {
+      "type": "array",
+      "prefixItems": [
+        { "const": "candidate" },
+        { "const": "corroborated" },
+        { "const": "verified" }
+      ],
+      "minItems": 3,
+      "maxItems": 3
+    },
+    "failure_kinds": {
+      "type": "object",
+      "additionalProperties": {
+        "enum": ["blocked", "env_mismatch", "wrong_assumption", "transient", "unknown"]
+      }
+    },
+    "decay": {
+      "type": "object",
+      "required": ["half_life_days"],
+      "properties": { "half_life_days": { "type": "number", "exclusiveMinimum": 0 } }
+    },
+    "retention": {
+      "type": "object",
+      "required": ["raw_logs_days"],
+      "properties": {
+        "raw_logs_days": { "type": "integer", "minimum": 1 },
+        "by_domain": {
+          "type": "object",
+          "properties": {
+            "cybersecurity": { "const": 30 },
+            "coding": { "const": 90 }
+          }
+        }
+      }
+    }
+  },
+  "additionalProperties": true
+}

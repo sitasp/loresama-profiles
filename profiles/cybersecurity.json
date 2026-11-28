@@ -1,0 +1,48 @@
+{
+  "name": "cybersecurity",
+  "version": "1.0.0",
+  "inherits": "base",
+  "description": "Discovery-first cybersecurity profile. Cover the attack surface before an optional goal. Raw logs are kept 30 days. Every action, decision, and stated reason is logged. Secrets, credentials, and target-sensitive values are redacted.",
+  "discovery_first": true,
+  "detailed_logging": true,
+  "success_check_kinds": ["recon", "enumeration", "exploitation_validation", "exit_code", "contains", "manual"],
+  "context_weights": {
+    "ctf": 1.0,
+    "lab": 1.0,
+    "research": 1.0,
+    "bounty": 1.0,
+    "pentest": 1.0,
+    "recon": 1.0,
+    "enumeration": 0.95
+  },
+  "retention": {
+    "raw_logs_days": 30
+  },
+  "redaction_extra": [
+    "(?i)\\b(target_host|internal_host|credential)\\s*[:=]\\s*\\S+"
+  ],
+  "ownership": {
+    "owned": [
+      "description",
+      "discovery_first",
+      "detailed_logging",
+      "success_check_kinds",
+      "redaction_extra",
+      "retention.raw_logs_days",
+      "context_weights.recon",
+      "context_weights.enumeration"
+    ],
+    "shared": ["failure_kinds", "trust_levels", "tiers", "redaction", "version_keys"],
+    "inherited": [
+      "decay",
+      "promotion",
+      "demotion",
+      "proof_rules",
+      "quarantine",
+      "retention.by_domain",
+      "trust_weights",
+      "default_context_weight",
+      "mismatch_context_weight"
+    ]
+  }
+}
