@@ -53,7 +53,10 @@
     "decay": {
       "type": "object",
       "required": ["half_life_days"],
-      "properties": { "half_life_days": { "type": "number", "exclusiveMinimum": 0 } }
+      "properties": {
+        "half_life_days": { "type": "number", "exclusiveMinimum": 0 },
+        "enabled": { "type": "boolean", "default": true }
+      }
     },
     "retention": {
       "type": "object",

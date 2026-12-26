@@ -1,11 +1,20 @@
 {
   "name": "cybersecurity",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "inherits": "base",
-  "description": "Discovery-first cybersecurity profile. Cover the attack surface before an optional goal. Raw logs are kept 30 days. Every action, decision, and stated reason is logged. Secrets, credentials, and target-sensitive values are redacted.",
+  "description": "Discovery-first cybersecurity profile for the unified public write-up corpus and live engagement verification. Cover the attack surface before an optional goal. Raw logs are kept 30 days. Every action, decision, and stated reason is logged. Freshness decay is disabled so canonical techniques do not lose score over time. Secrets, credentials, cookies, session tokens, and target-sensitive values are redacted.",
   "discovery_first": true,
   "detailed_logging": true,
-  "success_check_kinds": ["recon", "enumeration", "exploitation_validation", "exit_code", "contains", "manual"],
+  "success_check_kinds": [
+    "recon",
+    "enumeration",
+    "exploitation_validation",
+    "exit_code",
+    "contains",
+    "manual",
+    "traffic_evidence",
+    "poc_repro"
+  ],
   "context_weights": {
     "ctf": 1.0,
     "lab": 1.0,
@@ -13,13 +22,27 @@
     "bounty": 1.0,
     "pentest": 1.0,
     "recon": 1.0,
-    "enumeration": 0.95
+    "enumeration": 0.95,
+    "exploitation": 1.0,
+    "verification": 1.0,
+    "post_exploitation": 0.95,
+    "web": 1.0,
+    "api": 1.0,
+    "cloud": 1.0,
+    "auth": 1.0,
+    "access_control": 1.0
   },
+  "decay": { "enabled": false, "half_life_days": 180 },
   "retention": {
     "raw_logs_days": 30
   },
   "redaction_extra": [
-    "(?i)\\b(target_host|internal_host|credential)\\s*[:=]\\s*\\S+"
+    "(?i)\\b(target_host|internal_host|credential)\\s*[:=]\\s*\\S+",
+    "(?i)\\b(?:set-)?cookie\\s*:\\s*[^\\r\\n]+",
+    "(?i)\\bauthorization\\s*:\\s*basic\\s+[A-Za-z0-9+/=]+",
+    "(?i)\\b(?:x-api-key|x-auth-token)\\s*:\\s*\\S+",
+    "(?i)\\b(session_id|sessionid|csrf_token)\\s*[:=]\\s*\\S+",
+    "\\bASIA[0-9A-Z]{16}\\b"
   ],
   "ownership": {
     "owned": [
@@ -30,11 +53,19 @@
       "redaction_extra",
       "retention.raw_logs_days",
       "context_weights.recon",
-      "context_weights.enumeration"
+      "context_weights.enumeration",
+      "context_weights.exploitation",
+      "context_weights.verification",
+      "context_weights.post_exploitation",
+      "context_weights.web",
+      "context_weights.api",
+      "context_weights.cloud",
+      "context_weights.auth",
+      "context_weights.access_control",
+      "decay"
     ],
     "shared": ["failure_kinds", "trust_levels", "tiers", "redaction", "version_keys"],
     "inherited": [
-      "decay",
       "promotion",
       "demotion",
       "proof_rules",
